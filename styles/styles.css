@@ -1,0 +1,207 @@
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Variables */
+:root {
+  --primary-color: #0984e3;
+  --text-color: #2d3436;
+  --meta-color: #636e72;
+  --bg-color: #fff;
+  --shadow-light: 0 3px 8px rgba(0,0,0,0.1);
+  --shadow-hover: 0 6px 14px rgba(0,0,0,0.15);
+  --container-max: 800px;
+}
+
+/* Body general */
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f6fa;
+  color: var(--text-color);
+  line-height: 1.6;
+  padding: 20px;
+  min-height: 100vh;
+}
+
+/* Encabezados */
+h1, h2, h3 {
+  text-align: center;
+  color: var(--text-color);
+}
+
+/* Contenedores generales */
+.container,
+.article-list,
+.article-detail,
+form,
+.auth-container {
+  background: var(--bg-color);
+  border-radius: 12px;
+  box-shadow: var(--shadow-light);
+  padding: 25px;
+  margin: 20px auto;
+  max-width: var(--container-max);
+}
+
+/* Lista de artículos */
+.article-list {
+  list-style: none;
+  padding: 0;
+}
+
+.article-item {
+  padding: 20px;
+  margin: 10px 0;
+  border-radius: 12px;
+  box-shadow: var(--shadow-light);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.article-item:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+.article-item a {
+  text-decoration: none;
+  color: var(--text-color);
+  font-size: 1.2rem;
+  font-weight: bold;
+  transition: color 0.2s ease;
+}
+
+.article-item a:hover {
+  color: var(--primary-color);
+}
+
+/* Detalle de artículo */
+.article-detail {
+  max-width: 700px;
+}
+
+.article-detail h2 {
+  margin-bottom: 15px;
+}
+
+.article-detail p {
+  margin: 8px 0;
+}
+
+.article-detail .meta {
+  font-size: 0.9rem;
+  color: var(--meta-color);
+  margin-bottom: 15px;
+}
+
+.article-detail .comments-title {
+  margin-top: 25px;
+  color: var(--primary-color);
+  text-align: left;
+}
+
+/* Comentarios */
+.comment {
+  background: var(--bg-color);
+  padding: 15px 20px;
+  margin: 10px 0 10px 0;
+  border-left: 4px solid var(--primary-color);
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.comment p {
+  margin: 5px 0;
+  font-size: 0.95rem;
+}
+
+/* Formularios */
+form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 500px;
+}
+
+label {
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+textarea {
+  padding: 10px;
+  margin-top: 5px;
+  border: 1px solid #dcdde1;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: border 0.3s ease;
+  width: 100%;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+textarea:focus {
+  border-color: var(--primary-color);
+  outline: none;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+input[type="submit"] {
+  margin-top: 15px;
+  background: var(--primary-color);
+  color: #fff;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.3s ease;
+}
+
+input[type="submit"]:hover {
+  background: #74b9ff;
+}
+
+/* Contenedor de autenticación */
+.auth-container {
+  max-width: 400px;
+}
+
+.auth-container h2 {
+  text-align: center;
+  color: var(--primary-color);
+  margin-bottom: 20px;
+}
+
+/* Ajustes para sesión iniciada */
+.logged-in .container,
+.logged-in .article-detail,
+.logged-in form {
+  max-width: 700px;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .container,
+  .article-list,
+  .article-detail,
+  form,
+  .auth-container {
+    width: 95%;
+    padding: 20px;
+  }
+
+  .article-item {
+    padding: 15px;
+  }
+}

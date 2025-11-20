@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Añadir Pokémon</title>
+</head>
+<body>
+    <h1>Añadir Pokémon</h1>
+    <form action="index.php?c=pokemon&addPokemon=1" method="post" enctype="multipart/form-data">
+        <label for="name">Nombre del Pokémon:</label>
+        <input type="text" id="name" name="name" required><br><br>
+
+        <label for="type">Tipo de Pokémon:</label>
+        <select id="type" name="type" required>
+            <option value="electrico">Eléctrico</option>
+            <option value="fuego">Fuego</option>
+            <option value="tierra">Tierra</option>
+            <option value="lucha">Lucha</option>
+            <option value="agua">Agua</option>
+            <option value="planta">Planta</option>
+            <option value="hielo">Hielo</option>
+            <option value="volador">Volador</option>
+            <option value="psiquico">Psíquico</option>
+            <option value="bicho">Bicho</option>
+            <option value="roca">Roca</option>
+            <option value="fantasma">Fantasma</option>
+            <option value="dragon">Dragón</option>
+            <option value="siniestro">Siniestro</option>
+            <option value="veneno">Veneno</option>
+            <option value="acero">Acero</option>
+            <option value="hada">Hada</option>
+        </select><br><br>
+        <label for="photo">Foto del Pokémon:</label>
+        <input type="file" id="photo" name="photo" required><br><br>
+        <input type="submit" value="Añadir Pokémon" name="addPokemon">
+    </form>
+</body>
+</html>

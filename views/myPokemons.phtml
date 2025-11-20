@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Pokémons</title>
+</head>
+<body>
+    <h1>Mis Pokémons</h1>
+
+    <?php if (isset($_SESSION['user']) && $_SESSION['user'] !== false): ?>
+        <h2>Bienvenido, <?php echo htmlspecialchars($_SESSION['user']->getUsername()); ?>!</h2>
+        <?php $pokedex = $_SESSION['user']->getPokedex(); ?>
+        
+        <?php if (!empty($pokedex)): ?>
+            <table border="1" cellpadding="10" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th>Imagen</th>
+                        <th>Nombre</th>
+                        <th>Tipo</th>
+                        
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($pokedex as $pokemon): ?>
+                        <tr>
+                            <td>
+                                <img src="public/img/<?php echo htmlspecialchars($pokemon->getPhoto()); ?>" alt="<?php echo htmlspecialchars($pokemon->getName()); ?>" width="80">
+                            </td>
+                            <td><?php echo htmlspecialchars($pokemon->getName()); ?></td>
+                            <td><?php echo htmlspecialchars($pokemon->getType()); ?></td>
+
+                        </tr>
+                    <?php endforeach; ?>
+                </tbody>
+            </table>
+            <p>Total de Pokémons en tu Pokédex: <?php echo count($pokedex); ?></p>
+            <a href="index.php?c=team&addTeam">Crear equipo</a><br><br>
+        <?php else: ?>
+            <p>No tienes ningún Pokémon en tu Pokédex.</p>
+        <?php endif; ?>
+
+    <?php else: ?>
+        <p>Debes iniciar sesión para ver tus Pokémons.</p>
+    <?php endif; ?>
+    <?php
+    if(isset($_SESSION['message'])) {
+        $colorClass = $_SESSION['message_type'] == 'success' ? 'green' : 'red';
+        echo "<p class='message $colorClass'>" . $_SESSION['message'] . "</p>";
+        unset($_SESSION['message']);
+        unset($_SESSION['message_type']);
+    }
+
+    ?>
+
+    <a href="index.php">Volver al inicio</a>
+</body>
+</html>

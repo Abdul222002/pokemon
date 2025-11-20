@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Panel de Administración</h1>
+    <?php
+if (isset($_SESSION['user']) && $_SESSION['user']->getRole() === 'admin' ) {
+    echo "<p>Bienvenido, " . htmlspecialchars($_SESSION['user']->getUsername()) . ". Tienes permisos de administrador.</p>";
+    //El administrador podra crear pokemon y ver qué maestro ha creado mas pokemon y qué maestro tiene más equipos creados.
+    $countPokemonByUser = PokemonRepository::getPokemonsCountByUser();
+    $countTeamsByUser = TeamRepository::getTopTeamsCreators();
+    if (!empty($countPokemonByUser)) {
+        echo "<h2>Maestros y cantidad de Pokémon creados:</h2>";
+        echo "<ul>";
+            foreach ($countPokemonByUser as $entry) {
+                echo "<li>" . htmlspecialchars($entry['username']) . ": " . htmlspecialchars($entry['pokemon_count']) . " Pokémon creados</li>";
+            }
+            echo "El usuario que mas Pokémons ha creado es: ";
+            $topCreators = PokemonRepository::getTopPokemonCreator();
+            if ($topCreators) {
+                echo "<strong>" . htmlspecialchars($topCreators[0]['username']) . "</strong> con <strong>" . htmlspecialchars($topCreators[0]['pokemon_count']) . "</strong> Pokémons creados.";
+            }
+            echo "</ul>";
+        } else {
+            echo "<p>No hay datos de Pokémon creados por usuarios.</p>";
+        }
+        if (!empty($countTeamsByUser)) {
+            echo "<h2>Maestros y cantidad de Equipos creados:</h2>";
+            echo "<ul>";
+            foreach ($countTeamsByUser as $entry) {
+                echo "<li>" . htmlspecialchars($entry['username']) . ": " . htmlspecialchars($entry['team_count']) . " Equipos creados</li>";
+            }
+            echo "El usuario que mas Equipos ha creado es: ";
+            if ($countTeamsByUser) {
+                echo "<strong>" . htmlspecialchars($countTeamsByUser[0]['username']) . "</strong> con <strong>" . htmlspecialchars($countTeamsByUser[0]['team_count']) . "</strong> Equipos creados.";
+            }
+            echo "</ul>";
+        } else {
+            echo "<p>No hay datos de Equipos creados por usuarios.</p>";
+        }
+} else {
+        echo "<p>No tienes permisos para acceder a esta página.</p>";
+    }
+?>
+<a href="index.php">Volver al inicio</a>
+</body>
+</html>

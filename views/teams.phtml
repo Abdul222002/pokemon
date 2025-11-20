@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Equipos</title>
+</head>
+<body>
+<?php
+if (isset($_SESSION['user']) && $_SESSION['user'] !== false) {
+    echo "<h1>Equipos de " . htmlspecialchars($_SESSION['user']->getUsername()) . "</h1>";
+    
+    $teams = TeamRepository::getTeamsByUserId($_SESSION['user']->getId());
+    
+    if (!empty($teams)) {
+        echo "<ul>";
+        foreach ($teams as $team) {
+            // El enlace pasa el ID del equipo en la URL
+            echo '<li><a href="index.php?c=team&teamId=' . $team->getId() . '">' . htmlspecialchars($team->getName()) . '</a></li>';
+        }
+        echo "</ul>";
+    } else {
+        echo "<p>No tienes equipos creados.</p>";
+    }
+
+} else {
+    echo "<p>Debes iniciar sesión para ver tus equipos.</p>";
+}
+?>
+<a href="index.php?c=team&addTeam">Crear nuevo equipo</a><br><br>
+<a href="index.php">Volver al inicio</a>
+</body>
+</html>

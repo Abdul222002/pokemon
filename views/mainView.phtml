@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Bienvenido al centro Pokemon</h1>
+    <?php
+    if (isset($_SESSION['user']) && $_SESSION['user'] !== false) {
+        echo "<p>You are logged in as " . htmlspecialchars($_SESSION['user']->getUsername()) . ".</p>";
+        echo '<a href="index.php?c=login&logout=1">Logout</a>';
+
+        echo "<br><br>";
+        echo "<br>";
+        $role = strtolower((string)$_SESSION['user']->getRole());
+        if ($role === 'admin') {
+            echo "<a href ='index.php?c=home&admin=1'>Panel de Administración</a>";
+            echo "<br>";
+            echo "<a href ='index.php?c=myPokemons'>Mostrar mis Pokemons</a>";
+            echo "<br>";
+            echo "<a href ='index.php?c=team'>Mostrar mis Equipos</a>";
+            echo "<br>";
+        } else if ($role === 'maestro') {
+            echo "<a href ='index.php?c=myPokemons'>Mostrar mis Pokemons</a>";
+            echo "<br>";
+            echo "<a href ='index.php?c=team'>Mostrar mis Equipos</a>";
+            echo "<br>";
+        }
+    } else {
+        echo "<p>Debes de iniciar sesión para poder jugar.</p>";
+        echo "<p>You are not logged in.</p>";
+        echo '<a href="index.php?c=login">Login</a> | ';
+        echo '<a href="index.php?c=register">Register</a> |';
+    }
+    if (isset($_SESSION['user']) && $_SESSION['user'] !== false){
+        echo "<a href ='index.php?c=pokemon'>Mostrar todos los Pokemons</a>";
+    }
+    ?>
+    <br><br>
+</body>
+</html>

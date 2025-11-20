@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+<h1>Pokémons del equipo <?php echo htmlspecialchars($team->getName()); ?></h1>
+<?php
+$pokemons = TeamRepository::getPokemonsByTeamId($team->getId());
+if (!empty($pokemons)): ?>
+    <ul>
+        <?php foreach ($pokemons as $pokemon): ?>
+            <li>
+                <img src="public/img/<?php echo htmlspecialchars($pokemon->getPhoto()); ?>" alt="<?php echo htmlspecialchars($pokemon->getName()); ?>" width="100">
+                <strong><?php echo htmlspecialchars($pokemon->getName()); ?></strong> - Tipo: <?php echo htmlspecialchars($pokemon->getType()); ?>
+            </li>
+        <?php endforeach; ?>
+    </ul>
+<?php else: ?>
+    <p>No hay Pokémon en este equipo.</p>
+<?php endif; ?>
+<a href="index.php?c=team&teams">Volver a mis equipos</a>
+</body>
+</html>

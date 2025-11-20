@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear Equipo</title>
+</head>
+<body>
+    <h1>Crear un nuevo equipo</h1>
+    <?php $pokedex = $_SESSION['user']->getPokedex(); ?>
+        <?php if (!empty($pokedex)): ?>
+            <table border="1" cellpadding="10" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th>Imagen</th>
+                        <th>Nombre</th>
+                        <th>Tipo</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($pokedex as $pokemon): ?>
+                        <tr>
+                            <td>
+                                <img src="public/img/<?php echo htmlspecialchars($pokemon->getPhoto()); ?>" alt="<?php echo htmlspecialchars($pokemon->getName()); ?>" width="80">
+                            </td>
+                            <td><?php echo htmlspecialchars($pokemon->getName()); ?></td>
+                            <td><?php echo htmlspecialchars($pokemon->getType()); ?></td>
+                            <td>
+                                <a href="index.php?c=team&teamBuilder=1&add=<?php echo (int)$pokemon->getId(); ?>">Añadir a equipo</a>
+                            </td>
+                        </tr>
+                    <?php endforeach; ?>
+                </tbody>
+            </table>
+            <?php 
+            $selected = isset($_SESSION['team_builder']) ? $_SESSION['team_builder'] : []; 
+            ?>
+            <p>Seleccionados para el nuevo equipo: <?php echo count($selected); ?> / 5</p>
+            <?php if (!empty($selected)): ?>
+                <ul>
+                    <?php foreach ($selected as $pid): ?>
+                        <li>
+                            Pokémon ID: <?php echo (int)$pid; ?> 
+                            <a href="index.php?c=team&teamBuilder=1&remove=<?php echo (int)$pid; ?>">Quitar</a>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+                <a href="index.php?c=team&teamBuilder=1&clear=1">Vaciar selección</a>
+            <?php endif; ?>
+            <p>Total de Pokémons en tu Pokédex: <?php echo count($pokedex); ?></p>
+        <?php else: ?>
+            <p>No tienes ningún Pokémon en tu Pokédex.</p>
+    <?php endif; ?>
+    <?php
+    if(isset($_SESSION['message'])){
+        echo '<p style="color:'.($_SESSION['message_type']=='success'?'green':'red').'">'.htmlspecialchars($_SESSION['message']).'</p>';
+        unset($_SESSION['message'], $_SESSION['message_type']);
+    }
+    ?>
+
+    <form action="index.php?c=team&addTeam=1" method="post">
+        <label for="teamName">Nombre del equipo:</label>
+        <input type="text" id="teamName" name="teamName" required>
+        <br><br>
+        <input type="submit" value="Crear equipo " name="createTeam">
+    </form>
+
+    <a href="index.php?c=myPokemons">Volver a mis Pokémon</a>
+</body>
+</html>

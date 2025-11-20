@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Pokémon</title>
+</head>
+<body>
+    <h1>Lista de Pokémon</h1>
+   <?php if (isset($_SESSION['user']) && $_SESSION['user'] !== false): ?>
+    <h2>Bienvenido, <?php echo htmlspecialchars($_SESSION['user']->getUsername()); ?>!</h2>
+<?php endif; ?>
+
+<?php
+$pokemons = PokemonRepository::getAllPokemons();
+if ($pokemons):
+?>
+    <ul>
+        <?php foreach ($pokemons as $pokemon): ?>
+            <li>
+                <img src="public/img/<?php echo htmlspecialchars($pokemon->getPhoto()); ?>" alt="<?php echo htmlspecialchars($pokemon->getName()); ?>" width="100">
+                <strong><?php echo htmlspecialchars($pokemon->getName()); ?></strong> - Tipo: <?php echo htmlspecialchars($pokemon->getType()); ?>
+                <?php
+                $isInPokedex = true; // por defecto, no mostrar botón si no está logueado
+                if (isset($_SESSION['user']) && $_SESSION['user'] !== false) {
+                    $isInPokedex = false;
+                    $pokedex = $_SESSION['user']->getPokedex();
+                    foreach ($pokedex as $pokedexEntry) {
+                        if ($pokedexEntry->getId() == $pokemon->getId()) {
+                            $isInPokedex = true;
+                            break;
+                        }
+                    }
+                }
+            if (!$isInPokedex && isset($_SESSION['user']) && $_SESSION['user'] !== false): ?>
+                <a href="index.php?c=pokemon&addPokemonPokedex=<?php echo (int)$pokemon->getId(); ?>">Añadir a mi Pokédex</a>
+            <?php endif; ?>
+            </li>
+        <?php endforeach; ?>
+    </ul>
+<?php else: ?>
+    <p>No hay Pokémon disponibles.</p>
+<?php endif; ?>
+
+<?php
+// Solo admins/maestros pueden crear nuevos Pokémon en la base de datos
+if (isset($_SESSION['user']) && $_SESSION['user'] !== false && in_array($_SESSION['user']->getRole(), ['admin', 'maestro'])) {
+    echo "<p>Tienes permisos para añadir Pokémon.</p>";
+    echo '<a href="index.php?c=pokemon&addPokemon=1">Añadir Pokémon</a><br>';
+}
+?>
+<a href="index.php">Volver al inicio</a>
+
+</body>
+</html>
